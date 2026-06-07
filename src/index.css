@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Fonts are loaded via index.html ─── */
+
+@layer base {
+  :root {
+    --scrollbar-thumb: #3a3a4e;
+    --scrollbar-track: #111118;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-dark-bg text-white font-body antialiased;
+    overflow-x: hidden;
+  }
+
+  .dark body {
+    @apply bg-dark-bg text-white;
+  }
+
+  :not(.dark) body {
+    @apply bg-light-bg text-gray-900;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #6c63ff;
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(108, 99, 255, 0.35);
+    color: #fff;
+  }
+}
+
+@layer components {
+  /* ── Layout ───────────────────────── */
+  .section-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* ── Typography ───────────────────── */
+  .section-label {
+    @apply font-display text-xs font-bold tracking-[0.15em] uppercase text-accent mb-3;
+  }
+  .section-title {
+    @apply font-display text-4xl font-extrabold leading-tight text-white mb-4;
+  }
+  .dark .section-title {
+    @apply text-white;
+  }
+  :not(.dark) .section-title {
+    @apply text-gray-400;
+  }
+  .section-subtitle {
+    @apply text-gray-400 text-lg leading-relaxed max-w-2xl;
+  }
+
+  /* ── Gradient Text ────────────────── */
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent to-accent-cyan bg-clip-text text-transparent;
+  }
+
+  /* ── Buttons ──────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-accent hover:bg-accent-violet text-white
+           px-6 py-3 rounded-xl font-medium text-sm transition-all duration-200
+           hover:-translate-y-0.5 hover:shadow-glow active:translate-y-0 active:scale-[0.98];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 bg-transparent border border-dark-border2
+           hover:border-accent hover:text-accent text-gray-300
+           px-6 py-3 rounded-xl font-medium text-sm transition-all duration-200
+           hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  /* ── Cards ────────────────────────── */
+  .card {
+    @apply bg-dark-surface border border-dark-border rounded-2xl
+           transition-all duration-200 hover:border-dark-border2;
+  }
+  .card-hover {
+    @apply hover:-translate-y-1 hover:border-accent hover:shadow-card-hover;
+  }
+
+  /* ── Skill Bar ────────────────────── */
+  .skill-bar {
+    @apply h-1.5 rounded-full bg-gradient-to-r from-accent to-accent-cyan;
+  }
+
+  /* ── Tag / Badge ──────────────────── */
+  .tech-tag {
+    @apply bg-dark-bg4 border border-dark-border text-gray-400
+           px-2.5 py-1 rounded-md text-xs font-medium;
+  }
+  .accent-tag {
+    @apply bg-accent/10 border border-accent/25 text-accent-violet
+           px-2.5 py-1 rounded-md text-xs font-medium;
+  }
+  .badge-live {
+    @apply bg-status-green/10 border border-status-green/25 text-status-green
+           px-2 py-0.5 rounded text-xs font-semibold;
+  }
+  .badge-wip {
+    @apply bg-status-amber/10 border border-status-amber/25 text-status-amber
+           px-2 py-0.5 rounded text-xs font-semibold;
+  }
+
+  /* ── Nav link ─────────────────────── */
+  .nav-link {
+    @apply text-sm font-medium text-gray-400 hover:text-white transition-colors duration-200;
+  }
+  .nav-link.active {
+    @apply text-white;
+  }
+
+  /* ── Timeline ─────────────────────── */
+  .timeline-line {
+    @apply absolute left-0 top-0 bottom-0 w-px bg-dark-border;
+  }
+  .timeline-dot {
+    @apply absolute -left-[9px] top-1.5 w-3 h-3 rounded-full bg-accent
+           border-2 border-dark-bg ring-4 ring-accent/20;
+  }
+
+  /* ── Form ─────────────────────────── */
+  .form-input {
+    @apply w-full bg-dark-surface border border-dark-border rounded-xl
+           px-4 py-3 text-white text-sm placeholder-gray-600
+           focus:outline-none focus:border-accent transition-colors;
+  }
+  .form-label {
+    @apply block text-xs font-medium text-gray-400 mb-1.5;
+  }
+
+  /* ── Section padding ──────────────── */
+  .section-pad {
+    @apply py-20 sm:py-28;
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+}
